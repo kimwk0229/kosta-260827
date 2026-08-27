@@ -8,10 +8,21 @@ import { walk } from './walk.js';
 import { readDocument } from './read.js';
 
 /**
+ * 문서의 물리적인 첫 줄을 반환한다.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function firstLine(text) {
+  return text.split(/\r\n|\r|\n/u, 1)[0];
+}
+
+/**
  * @typedef {object} IndexEntry
  * @property {string} path       root 기준 상대 경로
  * @property {number} length     토큰 수
  * @property {Record<string, number>} terms  토큰별 등장 횟수
+ * @property {string} preview    문서의 첫 줄
  */
 
 /**
@@ -31,6 +42,7 @@ export async function buildIndex(root) {
       path: relative(root, file),
       length: tokens.length,
       terms: Object.fromEntries(countTokens(tokens)),
+      preview: firstLine(text),
     });
   }
 

@@ -10,6 +10,19 @@ const USAGE = `사용법:
   docsearch find  <검색어> [디렉터리]
 `;
 
+/**
+ * 결과 한 줄에 안전하게 표시할 미리보기를 만든다.
+ *
+ * @param {string} preview
+ * @returns {string}
+ */
+function formatPreview(preview) {
+  return preview.replace(/[\x00-\x1f\x7f]/g, (character) => {
+    if (character === '\t') return '    ';
+    return `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`;
+  });
+}
+
 async function main(argv) {
   const [command, ...rest] = argv;
 
@@ -27,8 +40,8 @@ async function main(argv) {
       console.log('결과 없음');
       return 1;
     }
-    for (const { path, score } of results) {
-      console.log(`${score.toFixed(4)}  ${path}`);
+    for (const { path, score, preview } of results) {
+      console.log(`${score.toFixed(4)}  ${path}  ${formatPreview(preview)}`);
     }
     return 0;
   }

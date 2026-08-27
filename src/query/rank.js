@@ -21,8 +21,8 @@ export function score(entry, terms) {
  * 점수 내림차순으로 정렬하고, 점수가 같으면 `localeCompare` 결과에 따른
  * 경로 오름차순으로 정렬한다. 입력 배열은 변경하지 않는다.
  *
- * @param {{path: string, score: number}[]} results
- * @returns {{path: string, score: number}[]}
+ * @param {{path: string, score: number, preview: string}[]} results
+ * @returns {{path: string, score: number, preview: string}[]}
  */
 export function rank(results) {
   return [...results].sort((a, b) => b.score - a.score || a.path.localeCompare(b.path));
