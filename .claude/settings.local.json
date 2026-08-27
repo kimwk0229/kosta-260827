@@ -9,7 +9,9 @@
       "Bash(git push *)",
       "Bash(git pull *)",
       "Bash(npm test *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git *)",
+      "Bash(cp *)"
     ]
   }
 }
